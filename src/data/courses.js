@@ -3,9 +3,7 @@
 // ============================================================
 
 const DUMMY_URLS = [
-  'https://www.youtube.com/watch?v=jNQXAC9IVRw',
-  'https://www.youtube.com/watch?v=e22eM9QvW9A',
-  'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+  'https://youtu.be/V1S-sqEQbYk?si=_07oQ7LMgcqKdy0C'
 ];
 
 const generateChapters = (prefix, count, titles = []) => {
@@ -37,13 +35,13 @@ export const COURSES = [
     students: 12840,
     thumbnail: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&q=80&w=800',
     description: 'Pelajari dasar-dasar investasi saham dari nol. Cocok untuk pemula yang ingin memulai perjalanan investasi dengan benar.',
-    instructor: 'Budi Santoso, CFA',
+    instructor: 'Mercy Widjaja',
     chapters: [
-      { id: 'c1_ch1', title: 'Apa itu Saham & Pasar Modal?', videoUrl: 'https://www.youtube.com/watch?v=jNQXAC9IVRw', duration: '08:45', isPreview: true },
-      { id: 'c1_ch2', title: 'Mengenal Bursa Efek Indonesia', videoUrl: 'https://www.youtube.com/watch?v=e22eM9QvW9A', duration: '12:20', isPreview: false },
-      { id: 'c1_ch3', title: 'Keuntungan: Capital Gain & Dividen', videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', duration: '10:15', isPreview: false },
-      { id: 'c1_ch4', title: 'Risiko dalam Berinvestasi Saham', videoUrl: 'https://www.youtube.com/watch?v=jNQXAC9IVRw', duration: '09:30', isPreview: false },
-      { id: 'c1_ch5', title: 'Cara Membuka Rekening Dana Nasabah', videoUrl: 'https://www.youtube.com/watch?v=e22eM9QvW9A', duration: '15:00', isPreview: false },
+      { id: 'c1_ch1', title: 'Investasi dan Kebebasan Finansial', videoUrl: 'https://youtu.be/0X_h7KzbHbI?si=YnSfyp1305Z-c7G3', duration: '10:03', isPreview: true },
+      { id: 'c1_ch2', title: 'Pasar Modal', videoUrl: 'https://youtu.be/1rIk3wO_8g0?si=PY0LRIYEYeCTQgQv', duration: '05:59', isPreview: false },
+      { id: 'c1_ch3', title: 'Reksadana', videoUrl: 'https://youtu.be/nqvVcZ0f0Xo?si=TQCWFU5PRjv04AKX', duration: '10:04', isPreview: false },
+      { id: 'c1_ch4', title: 'Saham', videoUrl: 'https://youtu.be/mlLoU6IYayI?si=ZX47B1E-fRuUmIjw', duration: '06:31', isPreview: false },
+      { id: 'c1_ch5', title: 'Aksi Korporasi dan Istilah-Istilah Saham', videoUrl: 'https://youtu.be/VSU4e_ZbzGc?si=i_nGMu5pH5IjbRmq', duration: '10:00', isPreview: false },
     ],
   },
   {
@@ -55,8 +53,14 @@ export const COURSES = [
     students: 9210,
     thumbnail: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800',
     description: 'Cara membaca Neraca, Laba Rugi, dan Arus Kas layaknya seorang profesional Wall Street.',
-    instructor: 'Dewi Rahmawati, MBA',
-    chapters: generateChapters('c2', 5),
+    instructor: 'Brenda Andrina',
+    chapters: [
+      { id: 'c2_ch1', title: 'laporan Keuangan', videoUrl: 'https://youtu.be/MBmUn688FZU?si=GHiPb4lz4Yrouxe3', duration: '05:53', isPreview: true },
+      { id: 'c2_ch2', title: 'Balance Sheet', videoUrl: 'https://youtu.be/QVigT2-gAKY?si=fLIca6EiOZORthtS', duration: '10:00', isPreview: false },
+      { id: 'c2_ch3', title: 'Income Statement', videoUrl: 'https://youtu.be/aIG_wS8F_4E?si=s5f2tpdlbqf6l1y5', duration: '06:55', isPreview: false },
+      { id: 'c2_ch4', title: 'Cash Flow Statement', videoUrl: 'https://youtu.be/h8aYLsqk7yg?si=7wUdkNxpBuN-TDyg', duration: '03:07', isPreview: false },
+      { id: 'c2_ch5', title: 'Rasio Lapooran Keuangan', videoUrl: 'https://youtu.be/9XREiZu3afI?si=EiyDgCXgZOtI19RW', duration: '10:32', isPreview: false },
+    ],
   },
   {
     id: 'c3',
