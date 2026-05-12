@@ -149,64 +149,112 @@ export default function Dashboard() {
       {/* === ROI CALCULATOR SECTION === */}
       <section className="mt-16 pt-16 border-t border-white/5 relative overflow-hidden">
         <div className="absolute -left-[400px] top-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/5 rounded-full blur-[150px] pointer-events-none" />
-        
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
+
+        <div className="text-center mb-10">
+          <h2 className="text-2xl font-extrabold text-white font-display">
+            Simulasi <span className="text-emerald-400">Keuntungan Investasi</span>
+          </h2>
+          <p className="text-slate-400 text-sm mt-2">Estimasi imbal hasil 12% per tahun (compounding bulanan)</p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* LEFT: Sliders */}
+          <motion.div
             initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-            className="space-y-6"
+            className="glass-card rounded-2xl p-6 border border-white/8 space-y-6"
           >
-            <h2 className="text-3xl font-extrabold text-white font-display leading-tight">
-              Simulasi <span className="text-emerald-400">Keuntungan</span>
-            </h2>
-            <p className="text-slate-400 text-sm leading-relaxed">
-              Lihat bagaimana bunga majemuk dapat melipatgandakan kekayaan Anda dengan estimasi imbal hasil 12% per tahun.
-            </p>
-            <div className="glass-card p-6 rounded-2xl border-emerald-500/20 mt-4">
-              <div className="mb-6">
-                <div className="flex justify-between items-end mb-2">
-                  <label className="text-xs font-semibold text-slate-300">Investasi Rutin Bulanan</label>
-                  <span className="text-lg font-bold text-white">Rp {(monthlyInvestment).toLocaleString('id-ID')}</span>
-                </div>
-                <input 
-                  type="range" min="100000" max="10000000" step="100000"
-                  value={monthlyInvestment} onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                />
+            <div>
+              <div className="flex justify-between items-baseline mb-3">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Investasi Rutin Bulanan</label>
+                <span className="text-xl font-bold text-white font-mono">
+                  Rp {(monthlyInvestment / 1000000).toFixed(1)}jt
+                </span>
               </div>
-              <div>
-                <div className="flex justify-between items-end mb-2">
-                  <label className="text-xs font-semibold text-slate-300">Durasi Investasi</label>
-                  <span className="text-lg font-bold text-white">{years} Tahun</span>
-                </div>
-                <input 
-                  type="range" min="1" max="30" step="1"
-                  value={years} onChange={(e) => setYears(Number(e.target.value))}
-                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
-                />
+              <input
+                type="range" min="100000" max="10000000" step="100000"
+                value={monthlyInvestment} onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
+                className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+              />
+              <div className="flex justify-between text-[10px] text-slate-600 mt-1">
+                <span>Rp 100rb</span><span>Rp 10jt</span>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-baseline mb-3">
+                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Durasi Investasi</label>
+                <span className="text-xl font-bold text-white font-mono">{years} Tahun</span>
+              </div>
+              <input
+                type="range" min="1" max="30" step="1"
+                value={years} onChange={(e) => setYears(Number(e.target.value))}
+                className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+              />
+              <div className="flex justify-between text-[10px] text-slate-600 mt-1">
+                <span>1 Tahun</span><span>30 Tahun</span>
               </div>
             </div>
           </motion.div>
 
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-            className="relative"
+          {/* RIGHT: Result card */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+            className="glass rounded-2xl border border-white/10 overflow-hidden gradient-border"
           >
-            <div className="glass rounded-3xl p-8 border border-white/10 relative overflow-hidden gradient-border">
-              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-transparent pointer-events-none" />
-              
-              <h4 className="text-xs font-bold text-slate-400 tracking-wider uppercase mb-1">Proyeksi Hasil Investasi</h4>
-              <div className="text-4xl font-extrabold text-white font-display mb-6 text-glow-emerald">
+            <div className="bg-gradient-to-br from-emerald-500/10 to-transparent p-6">
+              <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Proyeksi Nilai Akhir</p>
+              <div className="text-3xl font-extrabold text-white font-display text-glow-emerald leading-tight">
                 Rp {Math.round(finalAmount).toLocaleString('id-ID')}
               </div>
-              
-              <div className="space-y-3 pt-6 border-t border-white/10 text-sm">
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-400">Modal Disetor</span>
-                  <span className="text-white font-semibold">Rp {Math.round(totalInvested).toLocaleString('id-ID')}</span>
+              <p className="text-xs text-emerald-400 font-medium mt-1">setelah {years} tahun</p>
+            </div>
+
+            <div className="px-6 pb-6 space-y-0">
+              {/* Modal Disetor */}
+              <div className="flex items-center justify-between py-3 border-b border-white/5">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-sm bg-slate-600 flex-shrink-0" />
+                  <span className="text-sm text-slate-400">Modal Disetor</span>
                 </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-400">Total Bunga</span>
-                  <span className="text-emerald-400 font-semibold">+ Rp {Math.round(finalAmount - totalInvested).toLocaleString('id-ID')}</span>
+                <span className="text-sm font-semibold text-white font-mono">
+                  Rp {Math.round(totalInvested).toLocaleString('id-ID')}
+                </span>
+              </div>
+
+              {/* Total Bunga */}
+              <div className="flex items-center justify-between py-3 border-b border-white/5">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-sm bg-emerald-500/60 flex-shrink-0" />
+                  <span className="text-sm text-slate-400">Keuntungan Bunga</span>
+                </div>
+                <span className="text-sm font-semibold text-emerald-400 font-mono">
+                  +Rp {Math.round(finalAmount - totalInvested).toLocaleString('id-ID')}
+                </span>
+              </div>
+
+              {/* Visual Bar */}
+              <div className="pt-4 space-y-1.5">
+                <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
+                  <span>Modal</span>
+                  <span>{Math.round((totalInvested / finalAmount) * 100)}%</span>
+                  <span>Bunga</span>
+                  <span>{Math.round(((finalAmount - totalInvested) / finalAmount) * 100)}%</span>
+                </div>
+                <div className="h-3 rounded-full bg-white/5 overflow-hidden flex">
+                  <motion.div
+                    className="h-full bg-slate-600 rounded-l-full"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${(totalInvested / finalAmount) * 100}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, ease: 'easeOut' }}
+                  />
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 rounded-r-full"
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${((finalAmount - totalInvested) / finalAmount) * 100}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, ease: 'easeOut', delay: 0.1 }}
+                  />
                 </div>
               </div>
             </div>

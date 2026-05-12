@@ -9,6 +9,8 @@ export default function Navbar() {
     setShowLoginModal, setShowSubscribeModal, handleLogout,
   } = useApp();
 
+  const isHome = currentView === 'home';
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -31,7 +33,7 @@ export default function Navbar() {
         navigateTo('home');
         setTimeout(() => {
           document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+        }, 500);
       } else {
         document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
       }
@@ -49,7 +51,7 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? 'bg-[#04080f] shadow-[0_10px_40px_rgba(0,0,0,0.9)]'
-            : 'bg-transparent pt-4'
+            : 'bg-transparent'
         }`}
         style={{ fontFamily: 'var(--font-display)' }}
       >
@@ -194,8 +196,8 @@ export default function Navbar() {
         </AnimatePresence>
       </motion.nav>
 
-      {/* Spacer for fixed nav */}
-      <div className="h-16 bg-[#04080f]" />
+      {/* Spacer for fixed nav - only needed on non-home views */}
+      {!isHome && <div className="h-16" />}
     </>
   );
 }

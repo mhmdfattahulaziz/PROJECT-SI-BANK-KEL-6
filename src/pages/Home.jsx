@@ -34,6 +34,7 @@ function Counter({ value, suffix = "", decimals = 0 }) {
 export default function Home() {
   const { navigateTo, user, isSubscribed, setShowSubscribeModal, setShowLoginModal } = useApp();
   const [openFaq, setOpenFaq] = useState(null);
+  const [hoveredCourse, setHoveredCourse] = useState(null);
 
   const featuredCourses = COURSES.slice(0, 3);
 
@@ -55,7 +56,7 @@ export default function Home() {
         <HeroBackground />
 
         {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center mt-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
